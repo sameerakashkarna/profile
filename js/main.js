@@ -16,16 +16,16 @@ function setTheme(name) {
 themes.addEventListener('click', e => {
   const b = e.target.closest('[data-set]');
   if (!b) return;
-  setTheme(b.dataset.set);
-  try { localStorage.setItem('theme', b.dataset.set); } catch { /* private browsing */ }
+  // Choosing the current theme again moves to the next one (the only action on phones).
+  const next = b.getAttribute('aria-pressed') === 'true' ? choices[(choices.indexOf(b) + 1) % choices.length] : b;
+  setTheme(next.dataset.set);
+  next.focus({ preventScroll: true });
+  try { localStorage.setItem('theme', next.dataset.set); } catch { /* private browsing */ }
 });
 setTheme(page.dataset.theme);
-document.addEventListener('click', e => {
-  for (const d of [menu, themes]) if (!d.contains(e.target)) d.open = false;
-});
+document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  for (const d of [menu, themes]) if (d.open) { d.open = false; d.querySelector('summary').focus(); }
+  if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
 });
 
 const links = [...document.querySelectorAll('.links a')];
