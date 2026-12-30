@@ -59,7 +59,7 @@ dt{font-weight:700}.points dd{color:var(--soft);margin-top:4px}
 .step.on h3{color:#ff8a6d}
 
 .groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 40px}
-.groups.three{grid-template-columns:repeat(3,minmax(0,1fr))}.groups .wide{grid-column:1/-1}
+.groups .wide{grid-column:1/-1}
 .groups>div{border-top:2px solid var(--ink);padding-top:16px}
 .groups li{padding:9px 0;line-height:1.35;border-bottom:1px solid var(--line)}.groups ul{margin-top:8px}
 .groups p{color:var(--soft);margin-top:6px}
@@ -100,7 +100,7 @@ h2.sub{font-size:clamp(26px,2.8vw,36px);margin-top:clamp(64px,7vw,96px)}
  .groups{grid-template-columns:repeat(2,minmax(0,1fr))}.contact dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
- .points,.groups,.groups.three,.cols{grid-template-columns:minmax(0,1fr)}
+ .points,.groups,.cols{grid-template-columns:minmax(0,1fr)}
  .contact dl{grid-template-columns:minmax(0,1fr);gap:16px}
  .loop{gap:4px 16px}.loop dl{gap:12px}.loop dd{font-size:20px}
 }
