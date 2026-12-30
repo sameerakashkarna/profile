@@ -1,10 +1,15 @@
 // Hero scene: a working level-control loop (transmitter -> controller -> valve).
 import * as THREE from 'three';
-import { stage, mat, mesh, box, cyl, pipe, route, bolts, calm } from './kit.js';
+import { stage, mat, mesh, box, cyl, pipe, route, bolts, calm, themed } from './kit.js';
 
 export function plant(host, ui) {
   const white = mat('#f3f5fa', 0.4), steel = mat('#b9c3d8', 0.28, 0.75), dark = mat('#0b2468', 0.6);
   const hot = mat('#ff5a36', 0.42), slab = mat('#2b5fe0', 0.8), pad = mat('#dfe5f3', 0.8);
+  let accent, panel;
+  themed(v => {
+    accent = v('--hot'); panel = v('--deep');
+    hot.color.set(accent); slab.color.set(v('--slab')); dark.color.set(panel);
+  });
   const H = 3, R = 1.45;                      // glass tank
   let level = 0.35, valve = 0.5, integral = 0;
 
@@ -186,11 +191,11 @@ export function plant(host, ui) {
     const pct = x => Math.round(x * 100) + '%';
     ui.pv.textContent = pct(level);
     ui.mv.textContent = pct(valve);
-    c2.fillStyle = '#0b2468'; c2.fillRect(0, 0, 256, 192);
+    c2.fillStyle = panel; c2.fillRect(0, 0, 256, 192);
     c2.font = '600 24px Archivo, Arial, sans-serif'; c2.textAlign = 'center';
-    [['SP', sp, '#fff'], ['PV', level, '#ff5a36'], ['MV', valve, '#9db6ff']].forEach(([n, x, col], i) => {
+    [['SP', sp, '#fff'], ['PV', level, accent], ['MV', valve, '#b9c4d8']].forEach(([n, x, col], i) => {
       const cx = 50 + i * 78;
-      c2.fillStyle = '#29468f'; c2.fillRect(cx - 18, 20, 36, 120);
+      c2.fillStyle = '#ffffff30'; c2.fillRect(cx - 18, 20, 36, 120);
       c2.fillStyle = col; c2.fillRect(cx - 18, 140 - 120 * x, 36, 120 * x);
       c2.fillStyle = '#fff'; c2.fillText(n, cx, 174);
     });

@@ -19,7 +19,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
-<script>document.documentElement.classList.remove("no-gl")</script>
+<script>
+document.documentElement.classList.remove("no-gl");
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "cobalt"; } catch { }
+</script>
+<noscript><style>.themes{display:none}</style></noscript>
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -29,6 +33,14 @@
   <nav class="links" aria-label="Main">
     <a href="#experience">Experience</a><a href="#valves">Control valves</a><a href="#expertise">Expertise</a><a href="#recognition">Recognition</a><a href="#contact">Contact</a>
   </nav>
+  <details class="themes"><summary><i class="dot"></i><span>Theme</span></summary>
+    <div role="group" aria-label="Colour theme">
+      <button type="button" data-set="cobalt" aria-pressed="false"><i class="dot" style="--a:#123fb5;--b:#ff5a36"></i>Cobalt</button>
+      <button type="button" data-set="petrol" aria-pressed="false"><i class="dot" style="--a:#07514d;--b:#ffc233"></i>Petrol</button>
+      <button type="button" data-set="steel" aria-pressed="false"><i class="dot" style="--a:#dfe4ea;--b:#d7263d"></i>Steel</button>
+      <button type="button" data-set="night" aria-pressed="false"><i class="dot" style="--a:#1a2130;--b:#5cc8ff"></i>Night</button>
+    </div>
+  </details>
   <details class="menu"><summary>Menu</summary>
     <nav aria-label="Mobile"><a href="#experience">Experience</a><a href="#valves">Control valves</a><a href="#expertise">Expertise</a><a href="#recognition">Recognition</a><a href="#contact">Contact</a></nav>
   </details>

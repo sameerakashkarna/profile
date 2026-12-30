@@ -4,6 +4,16 @@ import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 
 export const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
+// Run fn with a CSS-variable reader now and whenever the theme changes.
+export function themed(fn) {
+  const run = () => {
+    const css = getComputedStyle(document.documentElement);
+    fn(name => css.getPropertyValue(name).trim());
+  };
+  run();
+  addEventListener('themechange', run);
+}
+
 export const mat = (color, rough = 0.45, metal = 0.1) =>
   new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
 

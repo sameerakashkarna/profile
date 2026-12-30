@@ -1,12 +1,13 @@
 // Scroll-driven control valve: each step moves and highlights the part it describes.
 import * as THREE from 'three';
-import { stage, mat, mesh, box, cyl, bolts, calm } from './kit.js';
+import { stage, mat, mesh, box, cyl, bolts, calm, themed } from './kit.js';
 
-const STEEL = new THREE.Color('#c3ccdf'), HOT = new THREE.Color('#ff5a36');
+const STEEL = new THREE.Color('#c3ccdf'), HOT = new THREE.Color();
+themed(v => HOT.set(v('--hot')));
 
 export function valve(host, steps) {
   const s = stage(host, { fov: 24, target: [0, 0.35, 0], fit: [5.6, 6.7], dir: [0.55, 0.28, 1], frame });
-  const dark = mat('#33437a', 0.5, 0.5), rod = mat('#eef2fb', 0.18, 0.9);
+  const dark = mat('#3a4250', 0.5, 0.5), rod = mat('#eef2fb', 0.18, 0.9);
   const parts = {};
   const part = (name, fn) => {
     const g = new THREE.Group(), m = mat(STEEL.clone(), 0.32, 0.55);
